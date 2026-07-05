@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-spin-slow: spin 30s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-comic-pop: comic-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --animate-pulse-glow: pulse-glow 3s infinite;
+  --animate-slide-up: slide-up 0.5s ease-out;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-theme-sky: #7dd3fc;
+  --color-theme-rose: #f43f5e;
+  --color-theme-amber: #fcd34d;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(3deg); }
+  }
+  @keyframes comic-pop {
+    0% { transform: scale(0.8) rotate(-5deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.6)); }
+    50% { filter: drop-shadow(0 0 20px rgba(59, 130, 246, 1)); }
+  }
+  @keyframes slide-up {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+}
+
+.sunburst {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.15) 0deg 15deg,
+    rgba(255, 255, 255, 0) 15deg 30deg
+  );
+}
+
+.halftone-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 2px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.glass-comic {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 4px solid #000;
+  box-shadow: 12px 12px 0px #000;
+}
+
+.health-bar-container {
+  background: #000;
+  border: 3px solid #000;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.health-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.impact-btn {
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.impact-btn:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+.impact-btn:active {
+  transform: scale(0.95);
+}
+
+/* Global Dark Mode Overrides */
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-50,
+.dark .text-slate-400,
+.dark .text-black {
+  color: #fffbeb !important; /* amber-50 */
+}
+
+.dark .fill-black,
+.dark .fill-slate-900 {
+  fill: #fffbeb !important;
+}
+
+.dark .placeholder\:text-slate-400::placeholder {
+  color: rgba(253, 230, 138, 0.7) !important; /* amber-200 with opacity */
+}
+
+/* Base backgrounds that were light */
+.dark .bg-white,
+.dark .bg-slate-50,
+.dark .bg-yellow-50,
+.dark .bg-amber-50 {
+  background-color: #451a03 !important; /* amber-950 */
+}
+
+/* Semi-transparent white backgrounds */
+.dark .bg-white\/80 { background-color: rgba(69, 26, 3, 0.8) !important; }
+.dark .bg-white\/60 { background-color: rgba(69, 26, 3, 0.6) !important; }
+.dark .bg-white\/50 { background-color: rgba(69, 26, 3, 0.5) !important; }
+.dark .bg-white\/40 { background-color: rgba(69, 26, 3, 0.4) !important; }
+.dark .bg-white\/20 { background-color: rgba(69, 26, 3, 0.2) !important; }
+.dark .bg-white\/10 { background-color: rgba(69, 26, 3, 0.1) !important; }
+.dark .bg-white\/5 { background-color: rgba(69, 26, 3, 0.05) !important; }
+
+/* Base backgrounds that were dark slate */
+.dark .bg-slate-800,
+.dark .bg-slate-900,
+.dark .bg-slate-950,
+.dark .bg-slate-950\/80,
+.dark .bg-slate-900\/90 {
+  background-color: #290f01 !important;
+}
+
+.dark .bg-yellow-100 {
+  background-color: #78350f !important; /* yellow-900 */
+}
+
+/* Brand backgrounds made darker */
+.dark .bg-yellow-400 { background-color: #92400e !important; } /* amber-800 */
+.dark .bg-amber-400 { background-color: #78350f !important; } /* amber-900 */
+.dark .bg-orange-300 { background-color: #9a3412 !important; } /* orange-800 */
+.dark .bg-amber-500 { background-color: #92400e !important; }
+.dark .bg-\[\#fbbf24\] { background-color: #b45309 !important; } /* amber-700 */
+
+/* Specific text accents to maintain contrast */
+.dark .text-yellow-600,
+.dark .text-yellow-700 { color: #fde047 !important; } /* yellow-300 */
+.dark .text-amber-600,
+.dark .text-amber-700 { color: #fcd34d !important; } /* amber-300 */
+.dark .text-emerald-800,
+.dark .text-emerald-900,
+.dark .text-blue-800,
+.dark .text-purple-800,
+.dark .text-gray-600,
+.dark .text-red-600 { color: #fffbeb !important; }
+.dark .text-emerald-600 { color: #6ee7b7 !important; } /* emerald-300 */
+.dark .text-blue-600,
+.dark .text-blue-500 { color: #93c5fd !important; } /* blue-300 */
+.dark .text-rose-500 { color: #fda4af !important; } /* rose-300 */
+.dark .text-indigo-500 { color: #a5b4fc !important; } /* indigo-300 */
+
+
+.dark .glass-comic {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: #fde68a;
+  box-shadow: 12px 12px 0px #451a03;
+}
+
+.dark .border-black {
+  border-color: #fde68a !important; /* amber-200 */
+}
+.dark .border-black\/30,
+.dark .border-black\/40 {
+  border-color: rgba(253, 230, 138, 0.3) !important;
+}
+
+/* Text Stroke */
+.dark .text-stroke-black {
+  -webkit-text-stroke: 2px #451a03;
+}
+
+/* Hard Shadows using deep amber-950 shadows */
+.dark .shadow-\[2px_2px_0px_\#000\],
+.dark .shadow-\[3px_3px_0px_\#000\],
+.dark .shadow-\[4px_4px_0px_\#000\],
+.dark .shadow-\[5px_5px_0px_\#000\],
+.dark .shadow-\[6px_6px_0px_\#000\],
+.dark .shadow-\[8px_8px_0px_\#000\],
+.dark .shadow-\[10px_10px_0px_\#000\],
+.dark .shadow-\[12px_12px_0px_\#000\],
+.dark .shadow-\[15px_15px_0px_\#000\],
+.dark .shadow-\[18px_18px_0px_\#000\] {
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), 
+    calc(var(--tw-shadow-color, #451a03)) var(--tw-shadow);
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+.dark .custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(253, 230, 138, 0.3);
+}

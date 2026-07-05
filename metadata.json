@@ -1,0 +1,5 @@
+{
+  "name": "ChemRate HOTS",
+  "description": "Sebuah aplikasi pembelajaran interaktif untuk materi Laju Reaksi kimia berbasis HOTS, dilengkapi dengan peta konsep, instrumen soal, dan glosarium.",
+  "requestFramePermissions": []
+}
